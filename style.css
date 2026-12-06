@@ -1,0 +1,519 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #090909;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 50%, #351010 0%, transparent 65%),
+        linear-gradient(135deg, #090909, #160808, #090909);
+    z-index: -1;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    animation: appear 0.7s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.subtitle {
+    color: #c52b2b;
+    letter-spacing: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(38px, 8vw, 65px);
+    line-height: 1.2;
+    letter-spacing: 2px;
+}
+
+h1 span {
+    color: #c52b2b;
+}
+
+.line {
+    width: 90px;
+    height: 3px;
+    background: #c52b2b;
+    margin: 30px auto;
+}
+
+.description {
+    color: #aaa;
+    line-height: 1.9;
+    font-size: 14px;
+    max-width: 450px;
+    margin: 0 auto 35px;
+}
+
+button {
+    border: 1px solid #b52b2b;
+    background: #a51d1d;
+    color: white;
+    padding: 16px 35px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover:not(:disabled) {
+    background: #d52e2e;
+    box-shadow: 0 0 25px #a51d1d80;
+    transform: translateY(-3px);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.footer {
+    margin-top: 65px;
+    color: #555;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+
+/* =====================================
+   ABERTURA CINEMATOGRÁFICA
+===================================== */
+
+#loadingScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background:
+        radial-gradient(circle, #351010, #090909 75%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+#loadingScreen.finished {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loading-content {
+    width: 100%;
+    max-width: 500px;
+    animation: loadingAppear 1.5s ease;
+}
+
+.dragon-symbol {
+    color: #d4a13e;
+    font-size: 75px;
+    margin-bottom: 15px;
+    animation: dragonGlow 2s infinite alternate;
+}
+
+.loading-content h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(30px, 7vw, 48px);
+}
+
+.loading-content h1 span {
+    color: #c52b2b;
+}
+
+.loading-subtitle {
+    color: #bd4545;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 15px;
+}
+
+.loading-line {
+    width: 80px;
+    height: 2px;
+    background: #c52b2b;
+    margin: 35px auto;
+}
+
+.loading-content h2 {
+    color: #d4a13e;
+    font-size: 19px;
+    letter-spacing: 3px;
+}
+
+.loading-name {
+    color: #aaa;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.loading-bar {
+    width: 100%;
+    height: 5px;
+    background: #382020;
+    overflow: hidden;
+}
+
+#loadingProgress {
+    height: 100%;
+    width: 0%;
+    background: #c52b2b;
+    transition: width 0.2s linear;
+}
+
+#loadingStatus {
+    color: #bd4545;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 15px;
+}
+
+@keyframes loadingAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes dragonGlow {
+    from {
+        text-shadow: 0 0 5px #d4a13e;
+    }
+
+    to {
+        text-shadow: 0 0 30px #d4a13e;
+    }
+}
+
+
+/* =====================================
+   QUIZ
+===================================== */
+
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    color: #c52b2b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.progress {
+    height: 5px;
+    background: #292020;
+    margin-bottom: 45px;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0%;
+    background: #c52b2b;
+    transition: width 0.4s;
+}
+
+h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(22px, 5vw, 32px);
+    margin-bottom: 30px;
+}
+
+.answers {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.answer {
+    width: 100%;
+    padding: 17px;
+    border: 1px solid #393030;
+    background: #151111;
+    color: #ddd;
+    text-align: left;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.answer:hover:not(:disabled) {
+    background: #351313;
+    border-color: #c52b2b;
+    transform: none;
+    box-shadow: none;
+}
+
+.answer.selected {
+    background: #451414;
+    border-color: #d52e2e;
+}
+
+.answer.correct {
+    background: #17351e;
+    border-color: #399b50;
+}
+
+.answer.wrong {
+    background: #401414;
+    border-color: #c52b2b;
+}
+
+#feedback {
+    min-height: 25px;
+    font-size: 13px;
+    margin-bottom: 15px;
+    color: #caa35c;
+}
+
+
+/* =====================================
+   TELA DE PONTUAÇÃO
+===================================== */
+
+.score-panel {
+    background: linear-gradient(145deg, #1c1111, #100c0c);
+    border: 1px solid #9f2929;
+    padding: 35px 20px;
+    margin: 30px auto;
+    max-width: 400px;
+    box-shadow: 0 0 30px #a51d1d25;
+}
+
+.score-label {
+    color: #caa35c;
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+#scoreValue {
+    color: #d4a13e;
+    font-family: 'Cinzel', serif;
+    font-size: 55px;
+    margin: 15px 0;
+}
+
+#scoreRank {
+    color: #c52b2b;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+    font-size: 12px;
+}
+
+#scoreMessage {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   CAIXA DE PRESENTE
+===================================== */
+
+.gift-box {
+    width: 150px;
+    height: 130px;
+    position: relative;
+    margin: 45px auto 20px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.gift-box:hover {
+    transform: scale(1.08);
+}
+
+.gift-body {
+    position: absolute;
+    bottom: 0;
+    width: 150px;
+    height: 95px;
+    background: #a51d1d;
+    border: 2px solid #e3b65b;
+}
+
+.gift-lid {
+    position: absolute;
+    top: 20px;
+    left: -8px;
+    width: 166px;
+    height: 30px;
+    background: #d4a13e;
+    border: 2px solid #f4d68d;
+    z-index: 2;
+    transition: transform 0.8s;
+    transform-origin: left bottom;
+}
+
+.gift-ribbon {
+    position: absolute;
+    width: 25px;
+    height: 100%;
+    background: #e5bd69;
+    left: 60px;
+}
+
+.gift-box.opened .gift-lid {
+    transform: translate(35px, -55px) rotate(-35deg);
+}
+
+.gift-box.opened {
+    pointer-events: none;
+}
+
+#giftHint {
+    color: #caa35c;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+
+/* =====================================
+   REVELAÇÃO DO PRESENTE
+===================================== */
+
+.reveal {
+    display: none;
+    margin-top: 45px;
+    animation: appear 1s ease;
+}
+
+.reveal.show {
+    display: block;
+}
+
+.reveal img {
+    width: min(100%, 350px);
+    max-height: 380px;
+    object-fit: contain;
+    border: 2px solid #a51d1d;
+    margin-bottom: 30px;
+}
+
+.reveal h2 {
+    color: #d4a13e;
+    font-size: 27px;
+}
+
+#birthdayMessage {
+    color: #ddd;
+    line-height: 2;
+    font-size: 14px;
+    white-space: pre-line;
+    margin: 20px auto;
+    max-width: 520px;
+    min-height: 100px;
+}
+
+.signature {
+    color: #c52b2b;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-top: 25px;
+}
+
+
+/* =====================================
+   FOGOS DE ARTIFÍCIO
+===================================== */
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 20;
+}
+
+
+/* =====================================
+   RESPONSIVIDADE
+===================================== */
+
+@media (max-width: 500px) {
+
+    .description {
+        font-size: 13px;
+    }
+
+    button {
+        padding: 15px 20px;
+        font-size: 11px;
+    }
+
+    .quiz-header {
+        font-size: 10px;
+    }
+
+    #scoreValue {
+        font-size: 45px;
+    }
+
+    .score-panel {
+        padding: 25px 15px;
+    }
+
+    .loading-subtitle {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .loading-content h2 {
+        font-size: 16px;
+    }
+}

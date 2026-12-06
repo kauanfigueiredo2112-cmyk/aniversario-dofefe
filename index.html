@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Operação Fefe | Yakuza</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="background"></div>
+    <canvas id="fireworks"></canvas>
+
+
+    <!-- ABERTURA CINEMATOGRÁFICA -->
+
+    <section id="loadingScreen">
+
+        <div class="loading-content">
+
+            <p class="dragon-symbol">龍</p>
+
+            <h1>OPERAÇÃO <span>FEFE</span></h1>
+
+            <p class="loading-subtitle">
+                TOJO CLAN • ARQUIVO CONFIDENCIAL
+            </p>
+
+            <div class="loading-line"></div>
+
+            <h2>PREPARANDO MISSÃO...</h2>
+
+            <p class="loading-name">
+                IDENTIFICAÇÃO DO KYODAI: FEFE
+            </p>
+
+            <div class="loading-bar">
+                <div id="loadingProgress"></div>
+            </div>
+
+            <p id="loadingStatus">INICIALIZANDO SISTEMA...</p>
+
+        </div>
+
+    </section>
+
+
+    <main class="container">
+
+        <!-- INTRODUÇÃO -->
+
+        <section id="intro" class="screen active">
+
+            <p class="subtitle">KYODAI PRESENTE</p>
+
+            <h1>VOCÊ CONHECE<br><span>SAEJIMA?</span></h1>
+
+            <div class="line"></div>
+
+            <p class="description">
+                Um pequeno desafio espera por você.
+                Será que conhece realmente uma das maiores
+                lendas da Yakuza?
+            </p>
+
+            <button id="startBtn">INICIAR DESAFIO</button>
+
+            <p class="footer">OPERAÇÃO ESPECIAL • 2026</p>
+
+        </section>
+
+
+        <!-- QUIZ -->
+
+        <section id="quiz" class="screen">
+
+            <div class="quiz-header">
+
+                <span>DESAFIO SAEJIMA</span>
+
+                <span id="questionNumber">01 / 06</span>
+
+            </div>
+
+            <div class="progress">
+                <div id="progressBar"></div>
+            </div>
+
+            <h2 id="question">Pergunta aqui</h2>
+
+            <div id="answers" class="answers"></div>
+
+            <p id="feedback"></p>
+
+            <button id="nextBtn" disabled>
+                PRÓXIMA PERGUNTA
+            </button>
+
+        </section>
+
+
+        <!-- RESULTADO -->
+
+        <section id="scoreScreen" class="screen">
+
+            <p class="subtitle">OPERAÇÃO CONCLUÍDA</p>
+
+            <h1>RESULTADO<br><span>FINAL</span></h1>
+
+            <div class="line"></div>
+
+            <p class="description">
+                Seu desempenho foi analisado.
+                Confira sua classificação, kyodai.
+            </p>
+
+            <div class="score-panel">
+
+                <p class="score-label">PONTUAÇÃO</p>
+
+                <h2 id="scoreValue">0 / 6</h2>
+
+                <p id="scoreRank">RANKING: INICIANTE</p>
+
+                <p id="scoreMessage">
+                    Sua jornada está apenas começando.
+                </p>
+
+            </div>
+
+            <button id="continueBtn">
+                CONTINUAR
+            </button>
+
+            <p class="footer">TOJO CLAN • RELATÓRIO FINAL</p>
+
+        </section>
+
+
+        <!-- SURPRESA FINAL -->
+
+        <section id="final" class="screen">
+
+            <p class="subtitle">DESAFIO CONCLUÍDO</p>
+
+            <h1>PARABÉNS,<br><span>KYODAI!</span></h1>
+
+            <p class="description">
+                Você chegou ao final da jornada.
+                Mas ainda existe uma última surpresa...
+            </p>
+
+            <div id="giftBox" class="gift-box">
+
+                <div class="gift-lid"></div>
+
+                <div class="gift-body">
+                    <div class="gift-ribbon"></div>
+                </div>
+
+            </div>
+
+            <p id="giftHint">CLIQUE NA CAIXA PARA ABRIR</p>
+
+            <div id="reveal" class="reveal">
+
+                <img src="assets/saejima.png" alt="Taiga Saejima">
+
+                <h2>FELIZ ANIVERSÁRIO, FEFE!</h2>
+
+                <p id="birthdayMessage"></p>
+
+                <p class="signature">— TAIGA SAEJIMA</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
